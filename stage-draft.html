@@ -128,6 +128,173 @@ h1 em{font-style:normal;color:var(--amber)}
 .rmore{margin-top:12px}.rmore summary{cursor:pointer;color:var(--amber);font-size:15px;padding:10px 0;list-style:none}.rmore summary::-webkit-details-marker{display:none}.rmore[open] summary .o{display:none}.rmore:not([open]) summary .c{display:none}
 .rmore .rd{margin-top:8px}
 @media(max-width:700px){.cmp{grid-template-columns:1fr}.sec{padding-top:9vh}}
+/* ---- fujiflow.co "Feel the speed", verbatim ---- */
+.ffdemo{--fuji-dark:#0d0d0f;--fuji-dark-2:#131316;--fuji-amber:#f5a624;--fuji-amber-dim:rgba(245,166,36,.18);--white-95:rgba(255,255,255,.95);--white-70:rgba(255,255,255,.70);--white-55:rgba(255,255,255,.55);--white-35:rgba(255,255,255,.35);--glass-fill:rgba(255,255,255,.06);--glass-border:rgba(255,255,255,.10);--radius-lg:20px;--radius-md:16px;--radius-sm:10px;--spring:cubic-bezier(0.34,1.56,0.64,1);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;padding:120px 0;position:relative;color:var(--white-95)}
+.ffdemo .section-inner{max-width:1180px;margin:0 auto;padding:0 32px;position:relative}
+.ffdemo .narrow{max-width:720px}.ffdemo .center{text-align:center}
+.ffdemo .section-heading{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-0.01em;margin:0 0 10px;text-align:center;line-height:1.2}
+.ffdemo .section-sub{text-align:center;color:var(--white-55);font-size:16px;margin:0 auto 56px;max-width:560px}
+.ffdemo .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.16,1,0.3,1),transform .7s cubic-bezier(0.16,1,0.3,1)}
+.ffdemo .reveal.is-visible{opacity:1;transform:translateY(0)}
+.ffdemo .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:var(--radius-sm);font-weight:600;font-size:15px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;cursor:pointer;font-family:inherit}
+.ffdemo .btn:active{transform:scale(.96)}
+.ffdemo .btn-ghost{background:var(--glass-fill);border:1px solid var(--glass-border);color:var(--white-95)}
+.ffdemo .btn-ghost:hover{background:rgba(255,255,255,.10)}
+.ffdemo h3{margin-top:0}
+@media(max-width:700px){.ffdemo{padding:80px 0}}
+/* ---------- Interactive cull demo ---------- */
+.demo-widget {
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--fuji-dark-2);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+  outline: none;
+}
+.demo-widget:focus-visible { box-shadow: 0 30px 90px rgba(0,0,0,0.55), 0 0 0 2px var(--fuji-amber); }
+.demo-photo-wrap { position: relative; aspect-ratio: 3/2; overflow: hidden; }
+.demo-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Directional verdict toss — Keep nudges right, Delete throws left, Maybe
+   settles down — each with a spring overshoot so a decision has weight and
+   direction, not a uniform flash. Opacity/colour handled by .demo-flash. */
+.demo-photo-wrap.toss-keep   { animation: tossKeep   0.42s var(--spring); }
+.demo-photo-wrap.toss-delete { animation: tossDelete 0.42s var(--spring); }
+.demo-photo-wrap.toss-maybe  { animation: tossMaybe  0.42s var(--spring); }
+@keyframes tossKeep   { 0% { transform: translateX(0); } 35% { transform: translateX(24px); }  100% { transform: translateX(0); } }
+@keyframes tossDelete { 0% { transform: translateX(0); } 35% { transform: translateX(-24px); } 100% { transform: translateX(0); } }
+@keyframes tossMaybe  { 0% { transform: translateY(0); } 35% { transform: translateY(20px); }  100% { transform: translateY(0); } }
+/* Fast house-curve reveal on the incoming frame — the app snapping to the
+   next shot, not a slideshow. Opacity paired with a scale settle (house rule). */
+.demo-photo-wrap img.is-revealing { animation: demoReveal 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes demoReveal {
+  from { opacity: 0; transform: scale(1.02); }
+  to   { opacity: 1; transform: scale(1); }
+}
+/* Honor reduced-motion: the frame-advance becomes an instant, transform-free
+   swap. Scoped to the demo motion this change introduces. */
+@media (prefers-reduced-motion: reduce) {
+  .demo-photo-wrap img.is-revealing { animation: none; }
+  /* Verdict feedback collapses to the colour channel only — no toss, no pop,
+     no spring press. The .demo-flash colour still communicates the decision. */
+  .demo-photo-wrap.toss-keep,
+  .demo-photo-wrap.toss-delete,
+  .demo-photo-wrap.toss-maybe { animation: none; }
+  .demo-counters b.pop { animation: none; }
+  .demo-btn { transition: background 0.15s ease; }
+  .demo-btn:active { transform: none; }
+}
+.demo-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Colour flows in from the verdict's edge (right=keep, left=delete, bottom=maybe)
+   so the feedback has direction. This is the colour-only channel that survives
+   under reduced-motion when the toss transform is suppressed. */
+.demo-flash.flash-keep   { background: linear-gradient(270deg, rgba(74, 222, 128, 0.5),  transparent 45%); animation: flashOut 0.42s ease forwards; }
+.demo-flash.flash-maybe  { background: linear-gradient(0deg,   rgba(245, 166, 36, 0.5),  transparent 45%); animation: flashOut 0.42s ease forwards; }
+.demo-flash.flash-delete { background: linear-gradient(90deg,  rgba(248, 113, 113, 0.5), transparent 45%); animation: flashOut 0.42s ease forwards; }
+@keyframes flashOut { from { opacity: 1; } to { opacity: 0; } }
+
+.demo-progress {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  background: rgba(0,0,0,0.5);
+  color: var(--white-70);
+  backdrop-filter: blur(6px);
+}
+
+.demo-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 13, 15, 0.88);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.demo-done.is-visible { opacity: 1; pointer-events: auto; }
+.demo-done-inner { text-align: center; padding: 24px; max-width: 380px; }
+.demo-done-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.18);
+  color: #4ade80;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+.demo-done-inner h3 { font-size: 22px; font-weight: 800; margin: 0 0 14px; }
+.demo-done-tally { display: flex; gap: 18px; justify-content: center; margin-bottom: 16px; font-size: 14px; color: var(--white-55); }
+.demo-done-tally b { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 15px; margin-right: 5px; }
+.demo-done-inner p { color: var(--white-55); font-size: 14px; margin: 0 0 18px; }
+
+.demo-bar { padding: 20px 22px; border-top: 1px solid var(--glass-border); }
+.demo-counters { display: flex; gap: 20px; margin-bottom: 16px; font-size: 14px; color: var(--white-55); }
+.demo-counters b { display: inline-block; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 15px; margin-right: 5px; }
+/* The counter is the speedometer — the incrementing digit pops so throughput
+   visibly ticks. */
+.demo-counters b.pop { animation: counterPop 0.36s var(--spring); }
+@keyframes counterPop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+.dc-keep b { color: #4ade80; }
+.dc-maybe b { color: var(--fuji-amber); }
+.dc-delete b { color: #f87171; }
+
+.demo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.demo-btn {
+  flex: 1;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--white-95);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  /* Spring on release so K / M / D feel like real keys bottoming out and
+     springing back, not a linear scale. */
+  transition: background 0.15s ease, transform 0.24s var(--spring);
+}
+.demo-btn:active { transform: scale(0.9); }
+.demo-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--fuji-amber); }
+.demo-btn .k {
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.demo-keep:hover { background: rgba(74, 222, 128, 0.18); }
+.demo-maybe:hover { background: var(--fuji-amber-dim); }
+.demo-delete:hover { background: rgba(248, 113, 113, 0.18); }
+.demo-undo { flex: 0.6; min-width: 80px; opacity: 0.7; }
+.demo-undo:hover { opacity: 1; background: rgba(255,255,255,0.1); }
+.demo-hint { text-align: center; color: var(--white-35); font-size: 12.5px; margin-top: 16px; }
+@media(max-width:700px){
+  .demo-actions { flex-direction: column; }
+  .demo-btn, .demo-undo { flex: none; }
+  .demo-widget { margin: 0 20px; }
+}
 </style></head><body><div class="draftbar">DRAFT v3: tight cluster + speed demo, cost, roadmap, beta. Scroll to preview.</div>
 
 <section class="hero">
@@ -160,12 +327,51 @@ h1 em{font-style:normal;color:var(--amber)}
 </div>
 
 
-<section class="sec" id="speed"><div class="eb">Try it</div><h2>Feel the speed</h2><p class="lead">Press K, D, or M, or tap. 33 real frames from one Skagway session, dupes and all, back to back like the real Cull screen.</p>
-<div class="dm-w" id="dmw" tabindex="0" role="group" aria-label="Interactive cull demo"><div class="dm-ph"><img id="dmp" src="photos/demo/d01.jpg" alt="Frame from a Skagway session"><div class="dm-fl" id="dmf"></div><div class="dm-pr" id="dmn">1 / 33</div>
-<div class="dm-done" id="dmd"><h3>Culling complete</h3><div class="dm-c"><span><b id="dk">0</b> Keep</span><span><b id="dm">0</b> Maybe</span><span><b id="dx">0</b> Delete</span></div><p>33 photos, one keystroke each. Now imagine the full 333-shot session.</p><button class="btn g" id="dmr" style="border:1px solid var(--line);cursor:pointer;font:inherit">Run it again</button></div></div>
-<div class="dm-bar"><div class="dm-c"><span><b id="ck">0</b> Keep</span><span><b id="cm">0</b> Maybe</span><span><b id="cx">0</b> Delete</span></div>
-<div class="dm-b"><button data-a="k"><i>K</i>Keep</button><button data-a="m"><i>M</i>Maybe</button><button data-a="d"><i>D</i>Delete</button><button data-a="u"><i>U</i>Undo</button></div></div>
-<p class="dm-h">Click the card, then use your keyboard, just like the app.</p></div></section>
+<div class="ffdemo">
+<section class="section demo" id="demo">
+  <div class="section-inner narrow center">
+    <h2 class="section-heading reveal">Feel the speed</h2>
+    <p class="section-sub reveal">Press K, D, or M — or click. 33 real frames from one Skagway session, dupes and all — back to back, exactly like the real Cull screen.</p>
+  </div>
+
+  <div class="demo-widget reveal" id="demoWidget" tabindex="0" role="group" aria-label="Interactive cull demo — 33 Skagway frames">
+    <div class="demo-photo-wrap">
+      <img id="demoPhoto" src="photos/demo/demo-01.jpg" alt="Frame from a Skagway session, ready to cull" decoding="async">
+      <div class="demo-flash" id="demoFlash" aria-hidden="true"></div>
+      <div class="demo-progress" id="demoProgress" role="status" aria-live="polite" aria-atomic="true">1 / 33</div>
+
+      <div class="demo-done" id="demoDone" role="status" aria-live="polite">
+        <div class="demo-done-inner">
+          <span class="demo-done-check">✓</span>
+          <h3>Culling complete!</h3>
+          <div class="demo-done-tally">
+            <span class="dcounter dc-keep"><b id="doneKeep">0</b> Keep</span>
+            <span class="dcounter dc-maybe"><b id="doneMaybe">0</b> Maybe</span>
+            <span class="dcounter dc-delete"><b id="doneDelete">0</b> Delete</span>
+          </div>
+          <p>33 photos, one keystroke each. Now imagine that across the full 333-shot Skagway session.</p>
+          <button class="btn btn-ghost" id="demoReplay">Run it again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-bar">
+      <div class="demo-counters" aria-label="Running tally">
+        <span class="dcounter dc-keep"><b id="cKeep">0</b> Keep</span>
+        <span class="dcounter dc-maybe"><b id="cMaybe">0</b> Maybe</span>
+        <span class="dcounter dc-delete"><b id="cDelete">0</b> Delete</span>
+      </div>
+      <div class="demo-actions">
+        <button class="demo-btn demo-keep" data-action="keep" aria-label="Keep (shortcut K)"><span class="k" aria-hidden="true">K</span>Keep</button>
+        <button class="demo-btn demo-maybe" data-action="maybe" aria-label="Maybe (shortcut M)"><span class="k" aria-hidden="true">M</span>Maybe</button>
+        <button class="demo-btn demo-delete" data-action="delete" aria-label="Delete (shortcut D)"><span class="k" aria-hidden="true">D</span>Delete</button>
+        <button class="demo-btn demo-undo" data-action="undo" aria-label="Undo (shortcut U)"><span class="k" aria-hidden="true">U</span>Undo</button>
+      </div>
+    </div>
+    <p class="demo-hint" id="demoHint">Click into this card, then use your keyboard — just like the real app.</p>
+  </div>
+</section>
+</div>
 
 <section class="sec" id="cost"><div class="eb">The numbers</div><h2>The real cost isn't the shoot. It's what comes after.</h2><p class="lead">Based on a 333-photo bracketed session, culled to 180 keepers and exported with FujiFlow.</p>
 <div class="cmp"><div><div class="lb">Without FujiFlow</div><div class="n">3.5 hrs</div><p>Dragging ~800 near-duplicate JPEGs into Lightroom, comparing simulations one photo at a time, renaming, exporting, for a single 300-shot outing.</p><ul><li>Manual triage, one file at a time</li><li>No idea which frames are bracket siblings</li><li>Re-opens the folder three separate times</li></ul></div>
@@ -213,14 +419,197 @@ chaps.forEach(function(c){io.observe(c)});
 function card(i){var l={shipped:'Shipped',"in-progress":'Building',planned:'Planned'}[i.status],c={shipped:'sh',"in-progress":'ip',planned:''}[i.status];return '<div class="rc"><h3>'+i.title+'<span class="st '+c+'">'+l+(i.version?' '+i.version:'')+'</span></h3><p>'+i.blurb+'</p></div>'}
 document.getElementById('rd').innerHTML=R.filter(function(i){return i.status!='shipped'}).map(card).join('');
 document.getElementById('rd2').innerHTML=R.filter(function(i){return i.status=='shipped'}).map(card).join('');
-var N=33,idx=0,hist=[],t={k:0,m:0,d:0},w=document.getElementById('dmw'),p=document.getElementById('dmp'),f=document.getElementById('dmf'),d=document.getElementById('dmd');
-function src(i){return 'photos/demo/d'+String(i+1).padStart(2,'0')+'.jpg'}
-for(var i=0;i<N;i++){var im=new Image();im.src=src(i)}
-function ui(){['k','m','d'].forEach(function(x){var v=document.getElementById({k:'ck',m:'cm',d:'cx'}[x]);v.textContent=t[x];document.getElementById({k:'dk',m:'dm',d:'dx'}[x]).textContent=t[x]});document.getElementById('dmn').textContent=Math.min(idx+1,N)+' / '+N;if(idx<N)p.src=src(idx);d.classList.toggle('on',idx>=N)}
-function act(a){if(a=='u'){if(!hist.length)return;var h=hist.pop();t[h]--;idx--;ui();return}if(idx>=N)return;t[a]++;hist.push(a);idx++;f.className='dm-fl '+a;void f.offsetWidth;f.className='dm-fl';ui()}
-w.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){act(b.dataset.a);w.focus()})});
-w.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if('kmdu'.indexOf(k)>-1&&k.length==1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();act(k)}});
-document.getElementById('dmr').addEventListener('click',function(){idx=0;hist=[];t={k:0,m:0,d:0};ui();w.focus()});
+})();
+</script>
+<script>
+(function(){
+const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+// ---------- Interactive cull demo ----------
+const demoWidget = document.getElementById('demoWidget');
+const demoPhoto = document.getElementById('demoPhoto');
+const demoFlash = document.getElementById('demoFlash');
+const demoProgress = document.getElementById('demoProgress');
+const demoDone = document.getElementById('demoDone');
+const demoReplay = document.getElementById('demoReplay');
+const cKeep = document.getElementById('cKeep');
+const cMaybe = document.getElementById('cMaybe');
+const cDelete = document.getElementById('cDelete');
+const doneKeep = document.getElementById('doneKeep');
+const doneMaybe = document.getElementById('doneMaybe');
+const doneDelete = document.getElementById('doneDelete');
+
+const DEMO_PHOTO_COUNT = 33;
+const demoPhotos = Array.from({ length: DEMO_PHOTO_COUNT }, (_, i) =>
+  `photos/demo/demo-${String(i + 1).padStart(2, '0')}.jpg`
+);
+
+// Preload cache: keep only the current + next couple frames warm so the
+// full 33-frame set never balloons the initial page load, and advancing
+// never stalls. (Frames are ~11MB total if eagerly fetched; we don't.)
+const preloaded = new Map();
+function preload(index) {
+  if (index < 0 || index >= DEMO_PHOTO_COUNT) return null;
+  let img = preloaded.get(index);
+  if (!img) {
+    img = new Image();
+    img.src = demoPhotos[index];
+    preloaded.set(index, img);
+  }
+  return img;
+}
+
+let counts = { keep: 0, maybe: 0, delete: 0 };
+let decisions = []; // per-photo decision history, for undo
+let currentIndex = 0;
+
+function renderCounts() {
+  cKeep.textContent = counts.keep;
+  cMaybe.textContent = counts.maybe;
+  cDelete.textContent = counts.delete;
+}
+
+function flash(kind) {
+  demoFlash.className = 'demo-flash flash-' + kind;
+  // restart animation
+  void demoFlash.offsetWidth;
+  demoFlash.classList.add('flash-' + kind);
+}
+
+// Directional verdict toss on the frame. CSS gates the transform under
+// reduced-motion, so the colour flash still carries the decision there.
+const demoPhotoWrap = document.querySelector('.demo-photo-wrap');
+function toss(kind) {
+  if (!demoPhotoWrap) return;
+  demoPhotoWrap.classList.remove('toss-keep', 'toss-maybe', 'toss-delete');
+  void demoPhotoWrap.offsetWidth;
+  demoPhotoWrap.classList.add('toss-' + kind);
+}
+
+// Pop the incrementing counter digit — the "speedometer" tick.
+function popCounter(el) {
+  if (!el || prefersReduce.matches) return;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+}
+
+let showToken = 0;
+async function showPhoto(index) {
+  if (!demoPhoto) return;
+  // Update the throughput counter immediately — that ticking number is the
+  // "feel the speed" signal, so it never waits on a decode.
+  demoProgress.textContent = `${index + 1} / ${DEMO_PHOTO_COUNT}`;
+
+  const token = ++showToken;
+  const next = preload(index);
+  // Hold the current frame until the next is decoded — no spinner, no flash
+  // of a half-loaded image. Speed is proven by the absence of waiting.
+  try { if (next && next.decode) await next.decode(); } catch (_) { /* fall through to swap */ }
+  if (token !== showToken) return; // a newer navigation superseded this one
+
+  demoPhoto.src = demoPhotos[index];
+  // Fast house-curve reveal on the incoming frame (opacity + scale settle).
+  // Restart the animation by toggling the class. Gated for reduced-motion in CSS.
+  demoPhoto.classList.remove('is-revealing');
+  void demoPhoto.offsetWidth;
+  demoPhoto.classList.add('is-revealing');
+
+  // Warm the next frame(s) so the following advance is instant.
+  preload(index + 1);
+  preload(index + 2);
+}
+
+function showDone() {
+  demoDone.classList.add('is-visible');
+  doneKeep.textContent = counts.keep;
+  doneMaybe.textContent = counts.maybe;
+  doneDelete.textContent = counts.delete;
+}
+
+function resetDemo() {
+  counts = { keep: 0, maybe: 0, delete: 0 };
+  decisions = [];
+  currentIndex = 0;
+  demoDone.classList.remove('is-visible');
+  renderCounts();
+  showPhoto(0);
+}
+
+function doAction(action) {
+  if (!demoWidget || demoDone.classList.contains('is-visible')) return;
+
+  if (action === 'undo') {
+    const last = decisions.pop();
+    if (last) {
+      counts[last] = Math.max(0, counts[last] - 1);
+      currentIndex = Math.max(0, currentIndex - 1);
+      renderCounts();
+      showPhoto(currentIndex);
+    }
+    return;
+  }
+
+  if (action === 'keep' || action === 'maybe' || action === 'delete') {
+    if (currentIndex >= DEMO_PHOTO_COUNT) return;
+    counts[action] += 1;
+    decisions.push(action);
+    flash(action);
+    toss(action);
+    renderCounts();
+    popCounter({ keep: cKeep, maybe: cMaybe, delete: cDelete }[action]);
+    currentIndex += 1;
+    if (currentIndex >= DEMO_PHOTO_COUNT) {
+      showDone();
+    } else {
+      showPhoto(currentIndex);
+    }
+  }
+}
+
+if (demoWidget) {
+  showPhoto(0);
+
+  demoWidget.querySelectorAll('.demo-btn').forEach((btn) => {
+    btn.addEventListener('click', () => doAction(btn.dataset.action));
+  });
+
+  demoWidget.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    if (key === 'k') doAction('keep');
+    else if (key === 'm') doAction('maybe');
+    else if (key === 'd') doAction('delete');
+    else if (key === 'u') doAction('undo');
+    else return;
+    // Only swallow the keys we actually handle — Tab, Escape, arrows and page
+    // scroll keys stay free, so focusing the widget never traps navigation.
+    e.preventDefault();
+  });
+
+  if (demoReplay) {
+    demoReplay.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetDemo();
+      demoWidget.focus();
+    });
+  }
+
+  // Adapt the hint to the input the visitor actually has. "Click into this card,
+  // then use your keyboard" is meaningless on touch — the buttons carry the full
+  // experience there, so say so.
+  const demoHint = document.getElementById('demoHint');
+  const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
+  function setHint() {
+    if (!demoHint) return;
+    demoHint.textContent = coarse.matches
+      ? 'Tap Keep, Maybe, or Delete — the same one-touch calls the real app makes.'
+      : 'Click into this card, then use your keyboard — K / M / D, just like the real app.';
+  }
+  setHint();
+  coarse.addEventListener('change', setHint);
+}
+
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');ro.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.ffdemo .reveal').forEach(function(el){ro.observe(el)});
 })();
 </script>
 </body></html>
