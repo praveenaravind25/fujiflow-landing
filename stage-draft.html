@@ -97,7 +97,38 @@ h1 em{font-style:normal;color:var(--amber)}
 .shot{height:100%;object-fit:cover}.d-mac .shot{height:100%;object-position:50% 30%}
 .draftbar{background:#1a1405;color:var(--amber);font-size:12px;padding:8px 16px;text-align:center;border-bottom:1px solid var(--amber)}
 .solo .hero,.solo .chapters,.solo .end,.solo .foot,.solo .draftbar{display:none}.solo .wrap{display:block;max-width:none;padding:0}.solo .stage{position:static;margin:0;height:700px}.solo .scene{border-radius:0}
-</style></head><body><div class="draftbar">DRAFT v2: tight device cluster, focused device comes forward. Scroll to preview.</div>
+
+.sec{max-width:980px;margin:0 auto;padding:14vh 22px 4vh}
+.sec h2{font-size:clamp(30px,5vw,54px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:12px 0 14px;text-wrap:balance}
+.sec>p.lead{color:var(--ink2);max-width:60ch;margin:0 0 30px}
+.dm-w{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:720px;outline:none}
+.dm-w:focus-visible{border-color:var(--amber)}
+.dm-ph{position:relative;aspect-ratio:3/2;background:#000}.dm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-fl{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s}.dm-fl.k{background:rgba(80,200,120,.35);opacity:1;transition:none}.dm-fl.m{background:rgba(245,166,36,.35);opacity:1;transition:none}.dm-fl.d{background:rgba(230,70,70,.4);opacity:1;transition:none}
+.dm-pr{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);border-radius:8px;padding:3px 10px;font-size:13px}
+.dm-done{position:absolute;inset:0;background:rgba(13,13,15,.92);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.dm-done.on{display:flex}
+.dm-done h3{font-size:28px;margin:0 0 8px}.dm-done p{color:var(--ink2);margin:8px 0 14px;max-width:34ch}
+.dm-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px}
+.dm-c{font-size:14px;color:var(--ink2);display:flex;gap:14px}.dm-c b{color:var(--ink)}
+.dm-b{display:flex;gap:8px;flex-wrap:wrap}.dm-b button{font:inherit;font-size:14px;background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.dm-b button i{font-style:normal;color:var(--amber);font-weight:700;margin-right:6px}
+.dm-h{font-size:12px;color:var(--ink3);padding:0 14px 14px;margin:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.cmp>div{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:26px}
+.cmp .w{border-color:rgba(245,166,36,.5)}
+.cmp .lb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}.cmp .w .lb{color:var(--amber)}
+.cmp .n{font-size:clamp(48px,8vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:10px 0}.cmp .w .n{color:var(--amber)}
+.cmp p{color:var(--ink2);font-size:15px;margin:0 0 12px}.cmp ul{margin:0;padding-left:18px;color:var(--ink3);font-size:14px}
+.foot11{margin-top:22px;color:var(--ink2)}.foot11 b{color:var(--amber);font-size:1.4em}
+.rd{display:grid;gap:12px}
+.rc{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.rc h3{margin:0 0 6px;font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rc p{margin:0;color:var(--ink2);font-size:15px}
+.st{font-size:10px;letter-spacing:.12em;text-transform:uppercase;border-radius:20px;padding:3px 9px;border:1px solid var(--line);color:var(--ink3);font-weight:600}
+.st.ip{color:var(--amber);border-color:var(--amber)}.st.sh{color:#7fd89a;border-color:rgba(127,216,154,.5)}
+.rmore{margin-top:12px}.rmore summary{cursor:pointer;color:var(--amber);font-size:15px;padding:10px 0;list-style:none}.rmore summary::-webkit-details-marker{display:none}.rmore[open] summary .o{display:none}.rmore:not([open]) summary .c{display:none}
+.rmore .rd{margin-top:8px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}.sec{padding-top:9vh}}
+</style></head><body><div class="draftbar">DRAFT v3: tight cluster + speed demo, cost, roadmap, beta. Scroll to preview.</div>
 
 <section class="hero">
 <div class="eb">FujiFlow · for Fujifilm shooters</div>
@@ -127,6 +158,22 @@ h1 em{font-style:normal;color:var(--amber)}
 </div>
 </div></div></div>
 </div>
+
+
+<section class="sec" id="speed"><div class="eb">Try it</div><h2>Feel the speed</h2><p class="lead">Press K, D, or M, or tap. 33 real frames from one Skagway session, dupes and all, back to back like the real Cull screen.</p>
+<div class="dm-w" id="dmw" tabindex="0" role="group" aria-label="Interactive cull demo"><div class="dm-ph"><img id="dmp" src="photos/demo/d01.jpg" alt="Frame from a Skagway session"><div class="dm-fl" id="dmf"></div><div class="dm-pr" id="dmn">1 / 33</div>
+<div class="dm-done" id="dmd"><h3>Culling complete</h3><div class="dm-c"><span><b id="dk">0</b> Keep</span><span><b id="dm">0</b> Maybe</span><span><b id="dx">0</b> Delete</span></div><p>33 photos, one keystroke each. Now imagine the full 333-shot session.</p><button class="btn g" id="dmr" style="border:1px solid var(--line);cursor:pointer;font:inherit">Run it again</button></div></div>
+<div class="dm-bar"><div class="dm-c"><span><b id="ck">0</b> Keep</span><span><b id="cm">0</b> Maybe</span><span><b id="cx">0</b> Delete</span></div>
+<div class="dm-b"><button data-a="k"><i>K</i>Keep</button><button data-a="m"><i>M</i>Maybe</button><button data-a="d"><i>D</i>Delete</button><button data-a="u"><i>U</i>Undo</button></div></div>
+<p class="dm-h">Click the card, then use your keyboard, just like the app.</p></div></section>
+
+<section class="sec" id="cost"><div class="eb">The numbers</div><h2>The real cost isn't the shoot. It's what comes after.</h2><p class="lead">Based on a 333-photo bracketed session, culled to 180 keepers and exported with FujiFlow.</p>
+<div class="cmp"><div><div class="lb">Without FujiFlow</div><div class="n">3.5 hrs</div><p>Dragging ~800 near-duplicate JPEGs into Lightroom, comparing simulations one photo at a time, renaming, exporting, for a single 300-shot outing.</p><ul><li>Manual triage, one file at a time</li><li>No idea which frames are bracket siblings</li><li>Re-opens the folder three separate times</li></ul></div>
+<div class="w"><div class="lb">With FujiFlow</div><div class="n">18 min</div><p>Keyboard-only cull, one 3-column Pick pass for bracketed sets, one Export click. Done before your coffee's cold.</p><ul><li>One keystroke per photo, undo anytime</li><li>Bracket siblings grouped automatically</li><li>Autosaves, walk away and pick up later</li></ul></div></div>
+<div class="foot11"><b>~11x</b> faster per session, and the gap grows the more you bracket.</div></section>
+
+<section class="sec" id="cooking"><div class="eb">Roadmap</div><h2>What's cooking</h2><p class="lead">FujiFlow ships in stages. Here's where things stand.</p><div class="rd" id="rd"></div>
+<details class="rmore"><summary><span class="o">Show what's already shipped (7) +</span><span class="c">Hide shipped &minus;</span></summary><div class="rd" id="rd2"></div></details></section>
 
 <section class="end"><div class="eb">Join the beta</div><h2>Get out of the card.<br>Back into the shot.</h2><p class="sub">Mac is live. iPhone app coming soon.</p><div class="cta"><a class="btn" href="https://fujiflow.co/downloads/FujiFlow-1.1.4.dmg">Download for Mac</a><span class="btn g">iPhone app: coming soon</span></div><div class="fine">Tested on X100VI only. Unofficial, not affiliated with Fujifilm. </div></section>
 <footer class="foot"><b>FujiFlow</b> &middot; a Mac and iPhone app for Fujifilm shooters.<br>
@@ -161,5 +208,19 @@ if(location.search.indexOf('solo')>-1)document.body.className='solo';var q=+(loc
 var chaps=document.querySelectorAll('.chap');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){chaps.forEach(function(c){c.classList.remove('on')});e.target.classList.add('on');set(+e.target.dataset.s)}})},{rootMargin:'-45% 0px -45% 0px'});
 chaps.forEach(function(c){io.observe(c)});
+
+(function(){var R=[{"id": "auto-import", "title": "Background card auto-import", "blurb": "Plug in your card and FujiFlow notices \u2014 a menu bar watcher imports new JPG/RAF/video into dated folders automatically, with live progress and an ETA, no dialog boxes required. Recent imports then wait for you on the Home shelf as contact-sheet cards: click one to drop straight into culling, or rename the folder in place so the backup unit is named the way you think of it.", "status": "shipped", "version": "1.0"}, {"id": "cull-roll", "title": "Culling: see the roll, not just the frame", "blurb": "A film-roll rail down the right side of the Cull screen shows the frames coming up and the ones you've already decided, gliding under a fixed amber playhead as you Keep / Maybe / Delete. Frames shot seconds apart chain into one \"moment\", so a burst reads as a burst instead of five separate verdicts. Finishing a pass gives you a real ending \u2014 a card that develops in like a print in the tray with your keep / maybe / delete counts, your time, and your average per photo.", "status": "shipped", "version": "1.1.0"}, {"id": "favorites", "title": "Favorites \u2014 a light table for your keepers", "blurb": "Press F while culling to mark a standout frame. Favorites are copy-backed \u2014 the JPG, its thumbnail, and the RAF are copied out \u2014 so a keeper survives backing up and reclaiming the shoot it came from. The Favorites view groups them by shoot or film sim, lays them out as a grid or one at a time under a spotlight, and steps into any frame full-window with its EXIF on demand. Marking a favorite never changes a cull decision.", "status": "shipped", "version": "1.1.0"}, {"id": "app-shell", "title": "Library \u00b7 Favorites \u00b7 Recipes", "blurb": "FujiFlow opens into a proper shell \u2014 a collapsible sidebar with co-equal sections instead of a bare phase switch. Import \u2192 Cull \u2192 Pick \u2192 Export \u2192 Backup launches from Library as a full-window flow and hands you back to the shell when it's done. The Recipes section is honest scaffolding for now: the intents are there, marked coming soon, and nothing pretends to have worked.", "status": "shipped", "version": "1.1.0"}, {"id": "library-sessions", "title": "Library sessions \u2014 keepers that outlive the card", "blurb": "Every finished cull files itself in the Library as a session, newest first, with a keeper preview and a kept \u00b7 cut count. A preview of every keeper is saved to ~/Pictures/FujiFlow Library/, outside the folder that backup-and-reclaim sends to the Trash, so you can flip back through a shoot long after the originals have left your drive. A session whose originals are still on disk reads lit, marked ON DISK; one that's been backed up and reclaimed reads as a filed print, marked SNAPSHOT, with cull and export paused rather than broken. The Library shows how much space keeper previews use \u2014 no silent cap, and you can reclaim it whenever.", "status": "shipped", "version": "1.1.1"}, {"id": "discarded-folder", "title": "Discards move out of the way", "blurb": "When a session moves into Export, every frame you pressed D on \u2014 its film-sim variants, any developed looks, and its RAWs \u2014 moves into a Discarded/ folder inside the shoot folder. What's left is keepers only. Nothing is deleted or overwritten: files only move, a name that's already taken lands beside it as -2, and anything you change your mind about is one drag away in Finder. RAWs still copying when you reach Export get swept in on the next pass.", "status": "shipped", "version": "1.1.1"}, {"id": "signed-builds", "title": "Running FujiFlow on a Mac that isn't mine", "blurb": "Release builds are signed with a Developer ID certificate, notarized by Apple, and stapled \u2014 so FujiFlow opens on someone else's Mac without Gatekeeper stopping it at the door. It keeps itself current too: a daily check, a note when there's a new version, and never a binary swapped underneath you without asking. Runs on macOS 14 Sonoma and later. Apple Silicon only for now \u2014 the vendored camera libraries are arm64.", "status": "shipped", "version": "1.1.0"}, {"id": "recipe-simulator", "title": "RecipeSimulator \u2014 preview a recipe before you shoot it", "blurb": "A companion tool that decodes a RAF straight from the sensor and renders how it would look under any Fujifilm film-simulation recipe (\u00e0 la Fuji X Weekly) \u2014 without the camera connected. Currently building the color science: a real 3D color-lookup table calibrated against genuine in-camera output.", "status": "in-progress", "version": null}, {"id": "recipe-library", "title": "Recipe library", "blurb": "A browsable set of community-style film-simulation recipes, previewable on your own RAFs before you commit to shooting a whole outing with one.", "status": "planned", "version": null}, {"id": "ios-companion", "title": "iOS companion", "blurb": "Cull and pick from your phone or iPad \u2014 start on the couch, finish on the Mac.", "status": "planned", "version": null}];
+function card(i){var l={shipped:'Shipped',"in-progress":'Building',planned:'Planned'}[i.status],c={shipped:'sh',"in-progress":'ip',planned:''}[i.status];return '<div class="rc"><h3>'+i.title+'<span class="st '+c+'">'+l+(i.version?' '+i.version:'')+'</span></h3><p>'+i.blurb+'</p></div>'}
+document.getElementById('rd').innerHTML=R.filter(function(i){return i.status!='shipped'}).map(card).join('');
+document.getElementById('rd2').innerHTML=R.filter(function(i){return i.status=='shipped'}).map(card).join('');
+var N=33,idx=0,hist=[],t={k:0,m:0,d:0},w=document.getElementById('dmw'),p=document.getElementById('dmp'),f=document.getElementById('dmf'),d=document.getElementById('dmd');
+function src(i){return 'photos/demo/d'+String(i+1).padStart(2,'0')+'.jpg'}
+for(var i=0;i<N;i++){var im=new Image();im.src=src(i)}
+function ui(){['k','m','d'].forEach(function(x){var v=document.getElementById({k:'ck',m:'cm',d:'cx'}[x]);v.textContent=t[x];document.getElementById({k:'dk',m:'dm',d:'dx'}[x]).textContent=t[x]});document.getElementById('dmn').textContent=Math.min(idx+1,N)+' / '+N;if(idx<N)p.src=src(idx);d.classList.toggle('on',idx>=N)}
+function act(a){if(a=='u'){if(!hist.length)return;var h=hist.pop();t[h]--;idx--;ui();return}if(idx>=N)return;t[a]++;hist.push(a);idx++;f.className='dm-fl '+a;void f.offsetWidth;f.className='dm-fl';ui()}
+w.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){act(b.dataset.a);w.focus()})});
+w.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if('kmdu'.indexOf(k)>-1&&k.length==1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();act(k)}});
+document.getElementById('dmr').addEventListener('click',function(){idx=0;hist=[];t={k:0,m:0,d:0};ui();w.focus()});
+})();
 </script>
 </body></html>
